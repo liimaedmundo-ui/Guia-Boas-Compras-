@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guias de compra, comparativos e dicas para escolher celulares e acessórios com bom custo-benefício.">
+  <meta name="theme-color" content="#142d50">
+  <title>Guia de Boas Compras | Tecnologia sem complicação</title>
+  <style>
+    :root{--navy:#142d50;--blue:#2563eb;--ink:#182235;--muted:#64748b;--line:#e5eaf1;--bg:#f6f8fb;--white:#fff;--green:#087f5b}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+    a{color:inherit;text-decoration:none} button,input{font:inherit} .wrap{width:min(1120px,92%);margin:auto}
+    header{background:var(--navy);color:white;position:sticky;top:0;z-index:10;box-shadow:0 5px 20px #10243c22}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0}
+    .logo{font-weight:850;letter-spacing:-.5px;font-size:1.16rem}.logo span{color:#93c5fd}
+    nav{display:flex;gap:22px;font-size:.92rem;color:#dbeafe}nav a:hover{color:white}
+    .hero{background:linear-gradient(125deg,#142d50,#1d4f86);color:white;padding:64px 0 58px}
+    .hero-grid{display:grid;grid-template-columns:1.35fr .8fr;gap:35px;align-items:center}
+    .eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;color:#bfdbfe;font-weight:750}
+    h1{font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.08;letter-spacing:-1.8px;margin:12px 0 16px}
+    .hero p{color:#dbeafe;max-width:610px;margin:0 0 25px}
+    .search{display:flex;background:white;padding:6px;border-radius:12px;max-width:550px;box-shadow:0 12px 28px #07182b33}
+    .search input{border:0;outline:0;flex:1;min-width:0;padding:10px 12px;color:var(--ink)}
+    .search button,.btn{border:0;background:var(--blue);color:white;border-radius:9px;padding:11px 17px;font-weight:750;cursor:pointer}
+    .hero-card{background:#ffffff12;border:1px solid #ffffff2a;border-radius:20px;padding:24px}
+    .hero-card .big{font-size:2.6rem}.hero-card strong{display:block;font-size:1.1rem;margin:5px 0}
+    .hero-card small{color:#dbeafe}
+    main{padding:38px 0 65px}.notice{font-size:.82rem;color:#526174;background:#edf3fa;border:1px solid #dce7f3;padding:12px 15px;border-radius:10px;margin-bottom:32px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:34px 0 17px}
+    h2{font-size:1.55rem;letter-spacing:-.5px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+    .filter{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 14px;color:#40516a;cursor:pointer;font-size:.88rem}
+    .filter.active{background:var(--navy);border-color:var(--navy);color:white}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;min-height:255px;box-shadow:0 5px 18px #10243c08}
+    .tag{font-size:.72rem;font-weight:800;color:#1d4ed8;background:#eff6ff;border-radius:6px;padding:5px 8px;align-self:flex-start}
+    .card h3{margin:13px 0 7px;font-size:1.08rem;line-height:1.3}.card p{color:var(--muted);font-size:.9rem;margin:0 0 15px}
+    .card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .read{font-weight:750;color:var(--blue);font-size:.9rem}.read:hover{text-decoration:underline}
+    .empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);background:white;border-radius:14px}
+    .guide{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .guide article{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}
+    .guide h3{margin:0 0 8px}.guide p{color:var(--muted);margin:0;font-size:.92rem}
+    .about{background:#eaf1f9;border-radius:18px;padding:26px;margin-top:35px}
+    footer{background:#10243c;color:#dbeafe;padding:30px 0;font-size:.88rem}
+    footer p{margin:6px 0;color:#b8c9dc}.footer-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+    .modal-backdrop{position:fixed;inset:0;background:#07182bb3;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}
+    .modal-backdrop.open{display:flex}.modal{background:white;max-width:650px;width:100%;max-height:85vh;overflow:auto;border-radius:18px;padding:26px;position:relative}
+    .close{position:absolute;right:15px;top:12px;border:0;background:#eef2f7;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1.1rem}
+    .modal h2{padding-right:38px;margin-bottom:12px}.modal p,.modal li{color:#4b5b70}.modal .disclosure{background:#fff7e6;border:1px solid #f5d99b;padding:12px;border-radius:9px;font-size:.86rem;color:#765313}
+    @media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-card{display:none}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){nav{gap:12px;font-size:.82rem}.top{align-items:flex-start;flex-direction:column}.hero{padding:46px 0}.grid,.guide{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.search button{padding:10px 12px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="logo" href="#" aria-label="Guia de Boas Compras - início">GUIA DE <span>BOAS COMPRAS</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="#guias">Guias</a><a href="#dicas">Dicas</a><a href="#sobre">Sobre</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Tecnologia sem complicação</div>
+      <h1>Escolha melhor.<br>Compre com confiança.</h1>
+      <p>Guias práticos para comparar celulares e acessórios, entender o que realmente importa e encontrar opções que combinam com seu uso e orçamento.</p>
+      <form class="search" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Buscar celular, fone, carregador..." aria-label="Buscar guias">
+        <button type="submit">Buscar</button>
+      </form>
+    </div>
+    <div class="hero-card">
+      <div class="big">⌕</div>
+      <strong>Informação antes da compra</strong>
+      <small>Conteúdo independente, linguagem simples e critérios claros para ajudar sua decisão.</small>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="notice"><strong>Transparência:</strong> este site poderá utilizar links de afiliados. Se você comprar por meio deles, podemos receber uma comissão, sem custo adicional para você. No momento, os botões de compra ainda não estão vinculados a ofertas.</div>
+
+  <section id="guias">
+    <div class="section-head">
+      <div><h2>Guias para começar</h2><p>Conteúdo útil para pesquisar antes de comprar.</p></div>
+    </div>
+    <div class="filters" aria-label="Filtrar por categoria">
+      <button class="filter active" data-filter="Todos">Todos</button>
+      <button class="filter" data-filter="Celulares">Celulares</button>
+      <button class="filter" data-filter="Áudio">Áudio</button>
+      <button class="filter" data-filter="Acessórios">Acessórios</button>
+    </div>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section id="dicas">
+    <div class="section-head"><div><h2>Dicas para comprar melhor</h2><p>Pequenos cuidados que evitam arrependimentos.</p></div></div>
+    <div class="guide">
+      <article><h3>Compare além do preço</h3><p>Confira garantia, reputação do vendedor, política de devolução, custo de entrega e compatibilidade do produto.</p></article>
+      <article><h3>Desconfie de ofertas milagrosas</h3><p>Pesquise o preço em mais de uma loja e verifique se o endereço do site é legítimo antes de pagar.</p></article>
+      <article><h3>Escolha pelo seu uso</h3><p>Um produto mais caro nem sempre é melhor para você. Liste o que precisa e priorize esses recursos.</p></article>
+      <article><h3>Leia avaliações com atenção</h3><p>Procure avaliações detalhadas e recentes. Observe comentários sobre durabilidade, suporte e desempenho real.</p></article>
+    </div>
+  </section>
+
+  <section class="about" id="sobre">
+    <h2>Sobre o Guia de Boas Compras</h2>
+    <p>Nosso objetivo é simplificar a pesquisa de tecnologia. Produzimos orientações e comparativos para ajudar você a tomar decisões informadas. As recomendações devem ser baseadas em critérios transparentes e informações verificadas.</p>
+    <p><strong>Contato:</strong> adicione aqui seu e-mail profissional antes de publicar.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Guia de Boas Compras</strong>
+    <p>Guias e dicas de tecnologia para escolhas mais conscientes.</p>
+    <div class="footer-links"><a href="#sobre">Sobre</a><a href="#guias">Guias</a><a href="mailto:SEUEMAIL@EXEMPLO.COM">Contato</a></div>
+    <p>© <span id="year"></span> Guia de Boas Compras. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="closeModal" aria-label="Fechar">×</button>
+    <div class="tag" id="modalCategory"></div>
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const articles = [
+ {id:1,cat:"Celulares",title:"Como escolher um celular sem pagar por recursos que não usa",desc:"Entenda processador, memória, armazenamento, bateria e atualizações antes de decidir.",body:`<p>Comece definindo seu uso: mensagens e redes sociais, fotos, jogos ou trabalho. Isso ajuda a separar recursos essenciais de extras.</p><ul><li><strong>Memória RAM:</strong> influencia a capacidade de manter vários aplicativos abertos.</li><li><strong>Armazenamento:</strong> avalie quanto espaço você usa para fotos, vídeos e aplicativos.</li><li><strong>Bateria:</strong> compare capacidade e avaliações de autonomia no uso real.</li><li><strong>Câmeras:</strong> não olhe apenas a quantidade de megapixels; procure testes e exemplos de fotos.</li><li><strong>Atualizações:</strong> confira por quanto tempo o fabricante promete atualizações de sistema e segurança.</li></ul><p>Antes de comprar, compare o preço final, a garantia e a reputação da loja.</p>`},
+ {id:2,cat:"Áudio",title:"Fone Bluetooth: o que observar antes da compra",desc:"Conforto, autonomia, microfone e conexão são tão importantes quanto o preço.",body:`<p>O melhor fone depende de onde você vai usar. Para chamadas, priorize qualidade do microfone. Para transporte, considere encaixe e isolamento. Para exercícios, verifique resistência a suor e estabilidade.</p><ul><li>Confira a autonomia dos fones e do estojo.</li><li>Veja se o formato é confortável para uso prolongado.</li><li>Confirme a compatibilidade com seu celular.</li><li>Leia avaliações sobre atraso de áudio e qualidade das chamadas.</li></ul>`},
+ {id:3,cat:"Acessórios",title:"Carregador e cabo: como verificar compatibilidade e segurança",desc:"Aprenda a conferir potência, padrão de conexão e procedência.",body:`<p>Antes de comprar, consulte as especificações do fabricante do aparelho. A potência anunciada pelo carregador não garante que o celular carregará nessa velocidade: o telefone, o cabo e o carregador precisam ser compatíveis.</p><ul><li>Prefira marcas e vendedores confiáveis.</li><li>Confira o padrão USB e a potência suportada pelo aparelho.</li><li>Evite produtos sem identificação, certificações ou informações claras.</li><li>Não use cabos danificados ou adaptadores com sinais de aquecimento.</li></ul>`},
+ {id:4,cat:"Celulares",title:"Quanto de armazenamento você realmente precisa?",desc:"Uma forma simples de escolher entre 128 GB, 256 GB ou mais.",body:`<p>Considere o espaço já ocupado no seu aparelho atual e como você usa fotos, vídeos e aplicativos. Quem grava muitos vídeos ou mantém arquivos offline tende a precisar de mais espaço.</p><p>Verifique também se o modelo aceita cartão de memória ou oferece armazenamento em nuvem. Lembre-se de que parte do espaço interno é usada pelo sistema.</p>`},
+ {id:5,cat:"Acessórios",title:"Checklist para comprar acessórios online com segurança",desc:"Veja vendedor, avaliações, devolução, garantia e preço final.",body:`<p>Antes de finalizar a compra, confira o endereço da loja, o nome do vendedor, as avaliações recentes e a descrição completa do produto.</p><ul><li>Confirme modelo e compatibilidade.</li><li>Leia as regras de troca e devolução.</li><li>Veja o prazo e o custo de entrega.</li><li>Desconfie de preços muito abaixo da média.</li><li>Guarde comprovantes e número do pedido.</li></ul>`},
+ {id:6,cat:"Áudio",title:"Fone com ou sem cancelamento de ruído?",desc:"Saiba quando o cancelamento ativo de ruído pode valer a pena.",body:`<p>O cancelamento ativo de ruído (ANC) pode ajudar em ambientes constantes, como ônibus e avião. Ele não elimina todos os sons e não substitui atenção ao ambiente.</p><p>Se você usa fones principalmente em casa, talvez conforto e qualidade do microfone sejam prioridades maiores. Compare testes independentes e a autonomia com ANC ligado.</p>`}
+];
+const cards=document.getElementById('cards');
+function render(list){
+ cards.innerHTML='';
+ if(!list.length){cards.innerHTML='<div class="empty">Nenhum guia encontrado. Tente outra palavra.</div>';return;}
+ list.forEach(a=>{
+  const el=document.createElement('article');el.className='card';
+  el.innerHTML=`<span class="tag">${a.cat}</span><h3>${a.title}</h3><p>${a.desc}</p><div class="card-foot"><span class="read">Ler guia →</span><span aria-hidden="true">📘</span></div>`;
+  el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Ler: '+a.title);
+  el.addEventListener('click',()=>openArticle(a));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openArticle(a)}});
+  cards.appendChild(el);
+ });
+}
+function openArticle(a){
+ document.getElementById('modalCategory').textContent=a.cat;
+ document.getElementById('modalTitle').textContent=a.title;
+ document.getElementById('modalBody').innerHTML=a.body+'<p class="disclosure"><strong>Nota:</strong> este guia é informativo. Confira sempre as especificações atualizadas do fabricante e as condições da loja antes de comprar.</p>';
+ document.getElementById('modalBackdrop').classList.add('open');
+}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('open')}
+document.getElementById('closeModal').addEventListener('click',closeModal);
+document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+let active='Todos';
+function applyFilters(){
+ const q=document.getElementById('searchInput').value.trim().toLocaleLowerCase('pt-BR');
+ render(articles.filter(a=>(active==='Todos'||a.cat===active)&&(!q||(a.title+' '+a.desc+' '+a.cat).toLocaleLowerCase('pt-BR').includes(q))));
+}
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');active=btn.dataset.filter;applyFilters();
+}));
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();applyFilters();document.getElementById('guias').scrollIntoView()});
+document.getElementById('searchInput').addEventListener('input',applyFilters);
+document.getElementById('year').textContent=new Date().getFullYear();
+render(articles);
+</script>
+</body>
+</html>
